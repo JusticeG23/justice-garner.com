@@ -43,7 +43,10 @@ nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
 figure { margin: 60px 0 52px; }
 .grid { display: grid; grid-template-columns: repeat(53, 1fr); gap: 3px; }
 .grid i { aspect-ratio: 1; border-radius: 1px; background: var(--held); }
-.grid i.ok { background: var(--accent); }
+.grid .l1 { background: color-mix(in srgb, var(--accent) 40%, var(--held)); }
+.grid .l2 { background: color-mix(in srgb, var(--accent) 60%, var(--held)); }
+.grid .l3 { background: color-mix(in srgb, var(--accent) 80%, var(--held)); }
+.grid .l4 { background: var(--accent); }
 figcaption { margin-top: 18px; color: var(--muted); max-width: 62ch; }
 figcaption b { color: var(--ink); font-weight: 500; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 0; list-style: none; }
@@ -74,6 +77,6 @@ h2 { font-size: 16px; font-weight: 500; }
   figure { margin: 44px 0 40px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .grid i.ok { animation: approve .35s var(--d) backwards; }
-  @keyframes approve { from { background: var(--held); } }
+  .grid [class] { animation: light .35s var(--d) backwards; }
+  @keyframes light { from { background: var(--held); } }
 }

@@ -15,21 +15,29 @@ addEventListener("DOMContentLoaded", () => {
     label();
   };
 
-  // Home page grid: exactly 66% of the squares are lit, in a fixed scatter.
-  const grid = document.querySelector(".grid");
-  if (!grid) return;
-  const COLS = 53, TOTAL = COLS * 7, APPROVED = Math.round(TOTAL * 0.66);
-  let seed = 23;
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const lit = new Set([...Array(TOTAL).keys()]
-    .map(i => [random(), i]).sort((a, b) => a[0] - b[0])
-    .slice(0, APPROVED).map(pair => pair[1]));
-  for (let i = 0; i < TOTAL; i++) {
-    const cell = document.createElement("i");
-    if (lit.has(i)) {
-      cell.className = "ok";
-      cell.style.setProperty("--d", (i % COLS) * 18 + "ms");
-    }
-    grid.append(cell);
-  }
+  // Home page grid: GitHub contributions, one square per day, one column per week.
+  // A daily workflow refreshes the "data" branch; the copy on main is a fallback.
+  const figure = document.getElementById("contributions");
+  if (!figure) return;
+  const LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
+  const load = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  load("https://raw.githubusercontent.com/JusticeG23/justice-garner.com/data/contributions.json")
+    .catch(() => load("/contributions.json"))
+    .then(({ totalContributions, weeks }) => {
+      const grid = figure.querySelector(".grid");
+      weeks.forEach((week, column) => week.contributionDays.forEach(day => {
+        const cell = document.createElement("i");
+        const level = LEVELS.indexOf(day.contributionLevel);
+        cell.style.gridArea = `${new Date(day.date).getUTCDay() + 1} / ${column + 1}`;
+        cell.title = `${day.contributionCount} on ${day.date}`;
+        if (level > 0) {
+          cell.className = "l" + level;
+          cell.style.setProperty("--d", column * 18 + "ms");
+        }
+        grid.append(cell);
+      }));
+      figure.querySelector("b").textContent = totalContributions.toLocaleString("en-US");
+      figure.hidden = false;
+    })
+    .catch(() => {});
 });
