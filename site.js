@@ -1,8 +1,8 @@
-// Theme: follow the system until the visitor picks one.
+// Theme: dark unless the visitor has picked light.
 const root = document.documentElement;
 let saved = null;
 try { saved = localStorage.getItem("theme"); } catch {}
-root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+root.dataset.theme = saved || "dark";
 
 addEventListener("DOMContentLoaded", () => {
   const button = document.getElementById("theme");
