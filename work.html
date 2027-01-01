@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work | Justice Garner</title>
+  <meta name="description" content="Exception automation, traffic metrics and regionalization tooling at Amazon.">
+  <meta property="og:title" content="Work | Justice Garner">
+  <meta property="og:description" content="Exception automation, traffic metrics and regionalization tooling at Amazon.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <nav aria-label="Pages">
+      <a href="index.html">/home</a>
+      <a href="work.html" aria-current="page">/work</a>
+      <a href="about.html">/about</a>
+    </nav>
+    <button id="theme" type="button"></button>
+  </header>
+  <main>
+    <section class="job">
+      <div class="job-head"><h1>Amazon</h1><span>2023 – Present</span></div>
+      <p class="role">Software Development Engineer, Region Flexibility Engineering</p>
+
+      <article class="project">
+        <h2>Auto-approval system</h2>
+        <p>Turned a manual exception-review process into a daily approval system. Built with Python, Airflow, SQL and Redshift, using versioned approval criteria.</p>
+        <ul>
+          <li>Evaluates roughly 693K instances across 1,500+ engineering teams</li>
+          <li>Auto-approves 66% of entities</li>
+          <li>Still restricts more than 97% of high-resource compute usage</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h2>Traffic metrics datastore</h2>
+        <p>Made hourly service-traffic data usable for teams tracking dependencies in Amazon’s internal service graph. Built with Java, S3, Parquet and a Memcached-backed cache.</p>
+        <ul>
+          <li>Processes 13M metrics per hour for seven teams</li>
+          <li>Cut retrieval latency by 50%</li>
+          <li>Scaled supported edge data from 100K to 500K+</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h2>Regionalization dashboard</h2>
+        <p>Full-stack work on a dashboard covering about 3,400 builders and 15K deployment pipelines.</p>
+      </article>
+    </section>
+
+    <section class="job">
+      <div class="job-head"><h1>Verify Energy</h1><span>2021 – 2022</span></div>
+      <p class="role">Software Intern</p>
+      <article class="project">
+        <h2>Sensor debugging dashboard</h2>
+        <p>Built a real-time Python and Raspberry Pi microdashboard that turned streamed JSON telemetry logs into readable output for debugging deployed sensors.</p>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>
