@@ -78,7 +78,3 @@ h2 { font-size: 16px; font-weight: 500; }
   .grid { gap: 2px; }
   figure { margin: 44px 0 40px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .grid [class] { animation: light .35s var(--d) backwards; }
-  @keyframes light { from { background: var(--held); } }
-}

@@ -1,5 +1,5 @@
 # Saves GitHub contribution counts to the "data" branch once a day.
-# site.js reads them from there, so main never gets automated commits.
+# site.js reads them from there through jsDelivr, so main never gets automated commits.
 name: Update contributions
 on:
   schedule:
