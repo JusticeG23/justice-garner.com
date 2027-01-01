@@ -30,7 +30,9 @@ addEventListener("DOMContentLoaded", () => {
       days.forEach((day, i) => {
         const cell = document.createElement("i");
         const level = LEVELS.indexOf(day.contributionLevel);
-        cell.title = `${day.contributionCount} on ${day.date}`;
+        const n = day.contributionCount;
+        const date = new Date(day.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+        cell.dataset.label = `${n || "No"} contribution${n === 1 ? "" : "s"} on ${date}`;
         if (level > 0) {
           cell.className = "l" + level;
           cell.style.setProperty("--d", Math.floor(i / 3) * 30 + "ms");
@@ -39,6 +41,21 @@ addEventListener("DOMContentLoaded", () => {
       });
       figure.querySelector("b").textContent = days.reduce((sum, day) => sum + day.contributionCount, 0).toLocaleString("en-US");
       figure.hidden = false;
+
+      // Label for the square under the pointer, or the last one tapped.
+      const tip = figure.querySelector(".tip");
+      const hide = () => { tip.hidden = true; };
+      grid.addEventListener("pointerover", event => {
+        const label = event.target.dataset.label;
+        if (!label) return;
+        tip.textContent = label;
+        tip.hidden = false;
+        const center = event.target.offsetLeft + event.target.offsetWidth / 2 - tip.offsetWidth / 2;
+        tip.style.left = Math.max(0, Math.min(center, figure.clientWidth - tip.offsetWidth)) + "px";
+        tip.style.top = grid.offsetTop - tip.offsetHeight - 8 + "px";
+      });
+      grid.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hide(); });
+      document.addEventListener("pointerdown", event => { if (!grid.contains(event.target)) hide(); });
     })
     .catch(() => {});
 });
